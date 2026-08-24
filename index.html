@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Haven | Online Library</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                📚
+            </div>
+
+            <span>
+                Book Haven
+            </span>
+
+        </div>
+
+
+
+        <!-- LIBRARY MENU -->
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">
+                LIBRARY
+            </p>
+
+
+            <a
+                href="#books"
+                class="sidebar-link active"
+            >
+
+                <span class="menu-icon">
+                    📖
+                </span>
+
+                <span>
+                    Library
+                </span>
+
+            </a>
+
+
+            <a
+                href="#books"
+                class="sidebar-link"
+                onclick="showMessage('Add Items selected')"
+            >
+
+                <span class="menu-icon">
+                    ➕
+                </span>
+
+                <span>
+                    Add Items
+                </span>
+
+            </a>
+
+
+            <a
+                href="#categories"
+                class="sidebar-link"
+                onclick="showMessage('Add Collection selected')"
+            >
+
+                <span class="menu-icon">
+                    📁
+                </span>
+
+                <span>
+                    Add Collection
+                </span>
+
+            </a>
+
+
+            <a
+                href="#books"
+                class="sidebar-link"
+                onclick="showMessage('Publish selected')"
+            >
+
+                <span class="menu-icon">
+                    📤
+                </span>
+
+                <span>
+                    Publish
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- MANAGEMENT MENU -->
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="#library"
+                class="sidebar-link"
+                onclick="showMessage('Lending selected')"
+            >
+
+                <span class="menu-icon">
+                    📚
+                </span>
+
+                <span>
+                    Lending
+                </span>
+
+            </a>
+
+
+            <a
+                href="#library"
+                class="sidebar-link"
+                onclick="showMessage('Managers selected')"
+            >
+
+                <span class="menu-icon">
+                    👥
+                </span>
+
+                <span>
+                    Managers
+                </span>
+
+            </a>
+
+
+            <a
+                href="#books"
+                class="sidebar-link"
+                onclick="showMessage('Barcodes selected')"
+            >
+
+                <span class="menu-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Barcodes
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ANALYTICS MENU -->
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">
+                ANALYTICS
+            </p>
+
+
+            <a
+                href="#books"
+                class="sidebar-link"
+                onclick="showMessage('Dashboard selected')"
+            >
+
+                <span class="menu-icon">
+                    📊
+                </span>
+
+                <span>
+                    Dashboards
+                </span>
+
+            </a>
+
+
+            <a
+                href="#books"
+                class="sidebar-link"
+                onclick="showMessage('Reports selected')"
+            >
+
+                <span class="menu-icon">
+                    📈
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                onclick="showMessage('Settings selected')"
+            >
+
+                <span class="menu-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                onclick="showMessage('Support selected')"
+            >
+
+                <span class="menu-icon">
+                    ❓
+                </span>
+
+                <span>
+                    Support
+                </span>
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link logout"
+                onclick="logoutUser()"
+            >
+
+                <span class="menu-icon">
+                    🚪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+
+        <!-- ==================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="top-search">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Start Searching..."
+                    onkeyup="searchBooks()"
+                >
+
+            </div>
+
+
+
+            <div class="user-area">
+
+
+                <div class="user-name">
+                    My Library
+                </div>
+
+
+                <div class="library-count">
+
+                    📖
+
+                    <span id="libraryCount">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="profile-circle">
+                    👤
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ==================================================
+             HERO / SHOWCASE
+        ================================================== -->
+
+        <section
+            class="hero"
+            id="home"
+        >
+
+
+            <div class="hero-content">
+
+
+                <p class="small-title">
+                    WELCOME TO BOOK HAVEN
+                </p>
+
+
+                <h1>
+                    Discover Your
+                    <br>
+                    Next Great Book
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Explore stories, knowledge,
+                    history, and adventures
+                    from our online library.
+
+                </p>
+
+
+                <button
+                    class="hero-button"
+                    onclick="scrollToBooks()"
+                >
+
+                    Explore Books
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             LIBRARY COLLECTION
+        ================================================== -->
+
+        <section
+            class="library-section"
+            id="books"
+        >
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <p class="section-label">
+                        ONLINE LIBRARY
+                    </p>
+
+
+                    <h2>
+                        Browse Our Collection
+                    </h2>
+
+                </div>
+
+
+                <div class="collection-info">
+
+                    <span>
+                        8 Books Available
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 CATEGORIES
+            ================================================== -->
+
+            <div
+                class="categories"
+                id="categories"
+            >
+
+
+                <button
+                    class="category active"
+                    onclick="filterBooks('all', this)"
+                >
+
+                    All
+
+                </button>
+
+
+                <button
+                    class="category"
+                    onclick="filterBooks('fiction', this)"
+                >
+
+                    Fiction
+
+                </button>
+
+
+                <button
+                    class="category"
+                    onclick="filterBooks('fantasy', this)"
+                >
+
+                    Fantasy
+
+                </button>
+
+
+                <button
+                    class="category"
+                    onclick="filterBooks('science', this)"
+                >
+
+                    Science
+
+                </button>
+
+
+                <button
+                    class="category"
+                    onclick="filterBooks('history', this)"
+                >
+
+                    History
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- BOOK TITLE -->
+
+            <div class="book-heading">
+
+                <h2>
+                    Featured Books
+                </h2>
+
+                <span>
+                    8 books
+                </span>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 BOOK GRID
+            ================================================== -->
+
+            <div
+                class="book-grid"
+                id="bookGrid"
+            >
+
+
+
+                <!-- ================= BOOK 1 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="fiction"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book1.jpg"
+                            alt="The Great Gatsby book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            FICTION
+                        </span>
+
+
+                        <h3>
+                            The Great Gatsby
+                        </h3>
+
+
+                        <p>
+                            F. Scott Fitzgerald
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('The Great Gatsby')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 2 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="fiction"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book2.jpg"
+                            alt="Pride and Prejudice book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            FICTION
+                        </span>
+
+
+                        <h3>
+                            Pride and Prejudice
+                        </h3>
+
+
+                        <p>
+                            Jane Austen
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('Pride and Prejudice')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 3 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="fantasy"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book3.jpg"
+                            alt="The Hobbit book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            FANTASY
+                        </span>
+
+
+                        <h3>
+                            The Hobbit
+                        </h3>
+
+
+                        <p>
+                            J.R.R. Tolkien
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('The Hobbit')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 4 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="fantasy"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book4.jpg"
+                            alt="Alice's Adventures in Wonderland book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            FANTASY
+                        </span>
+
+
+                        <h3>
+                            Alice's Adventures in Wonderland
+                        </h3>
+
+
+                        <p>
+                            Lewis Carroll
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('Alice Adventures in Wonderland')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 5 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="science"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book5.jpg"
+                            alt="A Brief History of Time book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            SCIENCE
+                        </span>
+
+
+                        <h3>
+                            A Brief History of Time
+                        </h3>
+
+
+                        <p>
+                            Stephen Hawking
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('A Brief History of Time')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 6 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="science"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book6.jpg"
+                            alt="The Origin of Species book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            SCIENCE
+                        </span>
+
+
+                        <h3>
+                            The Origin of Species
+                        </h3>
+
+
+                        <p>
+                            Charles Darwin
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('The Origin of Species')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 7 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="history"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book7.jpg"
+                            alt="Noli Me Tangere book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            HISTORY
+                        </span>
+
+
+                        <h3>
+                            Noli Me Tangere
+                        </h3>
+
+
+                        <p>
+                            José Rizal
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('Noli Me Tangere')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= BOOK 8 ================= -->
+
+                <div
+                    class="book-card"
+                    data-category="history"
+                >
+
+
+                    <div class="book-image">
+
+                        <img
+                            src="images/book8.jpg"
+                            alt="El Filibusterismo book cover"
+                        >
+
+                    </div>
+
+
+                    <div class="book-info">
+
+
+                        <span class="book-category">
+                            HISTORY
+                        </span>
+
+
+                        <h3>
+                            El Filibusterismo
+                        </h3>
+
+
+                        <p>
+                            José Rizal
+                        </p>
+
+
+                        <button
+                            class="add-button"
+                            onclick="addToLibrary('El Filibusterismo')"
+                        >
+
+                            + Add to My Library
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+
+            <div
+                id="noResults"
+                class="no-results"
+            >
+
+                <h3>
+                    No books found
+                </h3>
+
+                <p>
+                    Try searching for another book or author.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             MY LIBRARY
+        ================================================== -->
+
+        <section
+            class="my-library"
+            id="library"
+        >
+
+
+            <div class="library-content">
+
+
+                <p class="section-label">
+                    YOUR COLLECTION
+                </p>
+
+
+                <h2>
+                    My Library
+                </h2>
+
+
+                <p id="libraryMessage">
+
+                    You haven't added any books yet.
+
+                </p>
+
+
+                <div
+                    id="myBooks"
+                    class="saved-books"
+                ></div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FOOTER
+        ================================================== -->
+
+        <footer>
+
+
+            <div class="footer-logo">
+                📚 Book Haven
+            </div>
+
+
+            <p>
+                Your digital space for discovering
+                amazing books.
+            </p>
+
+
+            <p>
+                © 2026 Book Haven Online Library
+            </p>
+
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
